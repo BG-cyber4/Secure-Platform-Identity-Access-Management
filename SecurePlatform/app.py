@@ -25,7 +25,10 @@ app.config["MAIL_DEFAULT_SENDER"] = "security@secureplatform.local"
 
 mail = Mail(app)
 
-app.secret_key = "secure-platform-development-key"
+app.secret_key = os.environ.get("SECRET_KEY")
+
+if not app.secret_key:
+    raise RuntimeError("SECRET_KEY environment variable is not configured")
 
 DATABASE = "database/secure_platform.db"
 UPLOAD_FOLDER = "uploads"
